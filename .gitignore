@@ -17,10 +17,6 @@ Thumbs.db
 *.rdb
 test-data/
 
-# Environment files
-.env
-.env.*
-
 # Logs
 *.log
 

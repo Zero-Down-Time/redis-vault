@@ -1,14 +1,14 @@
+set dotenv-load
+
 # Rust owns the root namespace
 import '.ci/rust.just'
 
 # container image tasks
 mod container '.ci/container.just'
 
-toolchain := "rust"
-registry := "public.ecr.aws/zero-downtime"
-
 default: build
 
-# scan debug build using grype
-scan: build
-  grype file:target/debug/redis-vault
+# grype scan of the debug musl binary: built in the builder, scanned on the host
+scan:
+    just use-builder build
+    grype file:target/x86_64-alpine-linux-musl/debug/redis-vault
